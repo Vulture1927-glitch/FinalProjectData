@@ -8,19 +8,44 @@ namespace Classlib;
 
 public class DeliverySystem
 {
-    public string ClockText => throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
+    public string ClockText => DateTime.Now.ToString("HH:mm");
 
     public string PlaceOrder(string customer, string items, bool isExpress) =>
-        throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
+        Order.Number == 2001 + List.Count &&
+        Order.Customer == customer &&
+        Order.Items == items &&
+        Order.IsExpress == isExpress && 
+        Order.Deadline == (isExpress ? 15 : 30) + DateTime.Now.Hour * 60 + DateTime.Now.Minute &&
+        Order.Status == "Waiting" &&
+        Order.DriverName == DriverNextInQueue ?;
+        AssignNextOrder()  &&
+
 
     public string DriverReady(string driverName) =>
-        throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
+    //Next in driver queue
+        Driver.Name == driverName &&
+        //Driver's rating
+        Driver.Rating == 0 &&
+        //Deliveries should increment, temp as cancelation exsists
+        Driver.Deliveries++;
 
     public string AssignNextOrder() =>
-        throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
+        public queue<Order> orders = new queue<Order>();
+        if(orders.Count > 0)
+        {
+            Order order = orders.Dequeue();
+            order.Status = "Assigned";
+            order.DriverName = DriverNextInQueue;
+            return $"Order {order.Number} assigned to driver {order.DriverName}.";
+        }
+        else
+        {
+            return "No orders to assign.";
+        }
+
 
     public string MarkDelivered(int orderNumber, int rating) =>
-        throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
+        ;
 
     public string TrackOrder(int orderNumber) =>
         throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
