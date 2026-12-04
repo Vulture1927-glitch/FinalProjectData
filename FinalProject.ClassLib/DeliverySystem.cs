@@ -60,5 +60,5 @@ public class DeliverySystem
         throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
 
     public string SearchRating(double rating) =>
-        throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
+        ;
 }

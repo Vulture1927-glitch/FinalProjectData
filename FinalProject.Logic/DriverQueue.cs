@@ -5,16 +5,47 @@ namespace Classlib;
 
 public class DriverQueue
 {
-    public int Count => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
+    queue<Driver> driversMasterQueue = new queue<Driver>();
+    public int Count => driversMasterQueue.Count;
 
     public bool IsEmpty => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
 
-    public bool TryEnqueue(Driver driver) => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
+    public Driver driverSignedIn(string name)
+    {
+        return new Driver(name);
+    }
 
-    public Driver Dequeue() => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
+    public bool TryEnqueue(Driver driver) => 
+        driver.Name == driverSignedIn(driver.Name).Name &&
+        driver.Rating == driverSignedIn(driver.Name).Rating &&
+        driver.Deliveries == driverSignedIn(driver.Name).Deliveries &&
+        driversMasterQueue.Enqueue(driver);
 
-    public Driver Peek() => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
+    public Driver Dequeue()
+    {
+    if (driversMasterQueue.Count > 0)
+        {
+            return driversMasterQueue.Dequeue();
+        }
+        else
+        {
+            throw new InvalidOperationException("No drivers in queue.");
+        }
+    }   
 
+    public Driver Peek() 
+    {
+        if (driversMasterQueue.Count > 0)
+            {
+                return driversMasterQueue.Peek();
+            }
+            else
+            {
+                throw new InvalidOperationException("No drivers in queue.");
+            }
+            
+    }
     //1 is the front of the line. 0 means that name is not waiting.
     public int PositionOf(string name) => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
+
 }
