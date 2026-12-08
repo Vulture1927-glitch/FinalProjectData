@@ -5,7 +5,7 @@ namespace Classlib;
 
 public class DriverQueue
 {
-    queue<Driver> driversMasterQueue = new queue<Driver>();
+    Queue<Driver> driversMasterQueue = new Queue<Driver>();
     public int Count => driversMasterQueue.Count;
 
     public bool IsEmpty => throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
@@ -15,11 +15,14 @@ public class DriverQueue
         return new Driver(name);
     }
 
-    public bool TryEnqueue(Driver driver) => 
-        driver.Name == driverSignedIn(driver.Name).Name &&
-        driver.Rating == driverSignedIn(driver.Name).Rating &&
-        driver.Deliveries == driverSignedIn(driver.Name).Deliveries &&
-        driversMasterQueue.Enqueue(driver);
+    public bool TryEnqueue(Driver driver) {
+    //     driver.Name == driverSignedIn(driver.Name).Name &&
+    //     driver.Rating == driverSignedIn(driver.Name).Rating &&
+    //     driver.Deliveries == driverSignedIn(driver.Name).Deliveries &&
+    //     driversMasterQueue.Enqueue(driver);
+        throw new NotImplementedException("Tests/Isaac/DriverQueueTests.cs");
+    }
+
 
     public Driver Dequeue()
     {

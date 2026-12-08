@@ -1,3 +1,6 @@
+using System.Data;
+using System.Linq.Expressions;
+
 namespace Classlib;
 
 //Owner: Massimo
@@ -7,9 +10,92 @@ namespace Classlib;
 
 public static class DriverSort
 {
-    public static void QuickSort(Driver[] drivers) =>
-        throw new NotImplementedException("Tests/Massimo/QuickSortTests.cs");
+    public static Driver[] QuickSort(Driver[] drivers) {
+        if (drivers is null) {
+            throw new ArgumentNullException("Cannot operate Quicksort with a null argument.");
+        } else if (drivers.Length == 0) {
+            return new Driver[0]{};
+        } else {
+            int pivot = 0;
+            Driver[] semiSortedDrivers = new Driver[drivers.Length];
+            int position = 0;
+            int positionFromBack = 1;
+            if (drivers.Length != 1) {
+                foreach (Driver driver in drivers[(pivot+1)..(drivers.Length)]) {
+                    bool lessAlphabetically = false;
+                    for (int i = 0; i < Math.Min(drivers[pivot].Name.Length, driver.Name.Length); i++) {
+                        if (drivers[pivot].Name[i] > driver.Name[i]) {
+                            lessAlphabetically = true;
+                        }
+                    }
+                    if (driver.Rating < drivers[pivot].Rating || ((driver.Rating == drivers[pivot].Rating) && lessAlphabetically)) {
+                        semiSortedDrivers[position] = driver;
+                        position += 1;
+                    } else if (driver.Rating > drivers[pivot].Rating) {
+                        semiSortedDrivers[^positionFromBack] = driver;
+                        positionFromBack += 1;
+                    }
+                }
+            }
 
-    public static int BinarySearch(Driver[] sortedByRatingThenName, double rating) =>
-        throw new NotImplementedException("Tests/Massimo/BinarySearchTests.cs");
+            semiSortedDrivers[position] = drivers[pivot];
+            pivot = position;
+
+            
+
+            Driver[] SortedDrivers = new Driver[semiSortedDrivers.Length];
+            if ((pivot-1) >= 0) {
+                Array.Copy(QuickSort(semiSortedDrivers[0..pivot]) , 0, SortedDrivers, 0, 0 + pivot);
+            }
+            SortedDrivers[pivot] = semiSortedDrivers[pivot];
+            if ((pivot+1) < semiSortedDrivers.Length){
+                Array.Copy(QuickSort(semiSortedDrivers[(pivot+1)..drivers.Length]), 0 , SortedDrivers, 0 + pivot+1, drivers.Length-(pivot+1));
+            }
+            return SortedDrivers;
+        }
+    }
+
+    public static int BinarySearch(Driver[] sortedByRatingThenName, double rating) {
+        if (sortedByRatingThenName is null) {
+            throw new ArgumentNullException();
+        } else if (sortedByRatingThenName.Count() == 0) {
+            return -1;
+        } else {
+            int position = sortedByRatingThenName.Count() / 2;
+            int last = sortedByRatingThenName.Count();
+            while (sortedByRatingThenName[position].Rating != rating) {
+                if (sortedByRatingThenName[position].Rating > rating) {
+                    if (position == 0 || last == position) {
+                        return -1;
+                    }
+                    if (last < position) {
+                        int k = last;
+                        last = position;
+                        position = (position + k)/2;
+                    } else {
+                        last = position;
+                        position = (position + 0)/2;
+                    }
+                } else if (sortedByRatingThenName[position].Rating < rating) {
+                    if (position == sortedByRatingThenName.Count() - 1 || last == position) {
+                        return -1;
+                    }
+                    if (last > position) {
+                        int k = last;
+                        last = position;
+                        position = (position + k)/2;
+                    } else {
+                        last = position;
+                        position = (position + sortedByRatingThenName.Count())/2;
+                    }
+                }
+            }
+            try {
+                while (sortedByRatingThenName[position].Rating == sortedByRatingThenName[position-1].Rating) {
+                    position -= 1;
+                }
+            } catch (IndexOutOfRangeException) {}
+            return position;
+        }
+    }
 }

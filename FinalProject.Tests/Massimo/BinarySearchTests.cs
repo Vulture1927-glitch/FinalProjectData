@@ -64,21 +64,43 @@ public class BinarySearchTests
     }
 
     [Test]
-    [Description("After quick sort, the leftmost driver with that rating is the alphabetically first one.")]
-    public void AfterQuickSort_LeftmostIsTheAlphabeticalName()
+    [Description("Quick sort sorts a list properly.")]
+    public void AfterQuickSort_DriversIsSortedProperly()
     {
         var drivers = new[]
         {
-            new Driver { Name = "Cal", Rating = 5 },
-            new Driver { Name = "Ana", Rating = 5 },
-            new Driver { Name = "Bo", Rating = 1 },
+            new Driver("Ana") { Rating = 1 },
+            new Driver("Cal") { Rating = 3 },
+            new Driver("Bo") { Rating = 2 },
+            new Driver("Dan") { Rating = 4 },
+            new Driver("Frank") { Rating = 6 },
+            new Driver("Emma") { Rating = 5 },
         };
 
-        DriverSort.QuickSort(drivers);
-        var index = DriverSort.BinarySearch(drivers, 5);
+        drivers = DriverSort.QuickSort(drivers);
+        Assert.That(drivers[0].Name, Is.EqualTo("Ana"));
+        Assert.That(drivers[1].Name, Is.EqualTo("Bo"));
+        Assert.That(drivers[2].Name, Is.EqualTo("Cal"));
+        Assert.That(drivers[3].Name, Is.EqualTo("Dan"));
+        Assert.That(drivers[4].Name, Is.EqualTo("Emma"));
+        Assert.That(drivers[5].Name, Is.EqualTo("Frank"));
+    }
+
+    [Test]
+    [Description("After quick sort, the leftmost driver with that rating is the alphabetically first one.")]
+    public void AfterQuickSort_LeftmostIsTheAlphabeticalName()
+    {
+        Driver[] drivers = new Driver[] {
+            new Driver("Cal") { Rating = 5 },
+            new Driver("Ana") { Rating = 5 },
+            new Driver("Bo") { Rating = 1 },
+        };
+
+        Driver[] sortedDrivers = DriverSort.QuickSort(drivers);
+        int index = DriverSort.BinarySearch(sortedDrivers, 5);
 
         Assert.That(index, Is.EqualTo(1));
-        Assert.That(drivers[index].Name, Is.EqualTo("Ana"));
+        Assert.That(sortedDrivers[index].Name, Is.EqualTo("Ana"));
     }
 
     [Test]
