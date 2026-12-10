@@ -19,28 +19,34 @@ public class DeliverySystem
         Deadline = (isExpress ? 15 : 30)
         + DateTime.Now.Hour * 60 + DateTime.Now.Minute,
         Status = "Waiting",
-        DriverName = DriverQueue.peek().Name });
+        DriverName = DriverQueue.Peek().Name });
          AssignNextOrder();
        // throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
     }
 
 
-    public string DriverReady(string driverName) {
-       //Next in driver queue
-         Driver.Name == driverName &&
-        //Driver's rating
-        Driver.Rating == 0 &&
-        //Deliveries should increment, temp as cancelation exsists
-        Driver.Deliveries++;
-        throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
-    }
+    public string DriverReady(string driverName)
+{
+    if (string.IsNullOrWhiteSpace(driverName))
+        return "Driver name is required.";
+
+    Driver driver = new Driver(driverName);
+
+    if (!DriverQueue.TryEnqueue(driver))
+        return $"{driverName} is already in line.";
+
+    DriverQueue.TryEnqueue(driver);
+    allDrivers.Add(driver);
+
+    return $"{driverName} is ready.";
+}
 
     public string AssignNextOrder() {
          if(orders.Count > 0)
          {
              Order order = orders.Dequeue();
              order.Status = "Assigned";
-             order.DriverName = DriverNextInQueue;
+             order.DriverName = DriverQueue.Peek().Name;
              return $"Order {order.Number} assigned to driver {order.DriverName}.";
          }
          else
