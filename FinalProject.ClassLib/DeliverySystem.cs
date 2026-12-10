@@ -1,5 +1,5 @@
-// namespace Classlib;
-
+ namespace Classlib;
+using Classlib;
 // //Owner: Isaac
 // //Menu shared by the console and the Blazor page.
 // //Do not reimplement a heap, hash map, stack, queue, or sort here.
@@ -9,16 +9,17 @@
 public class DeliverySystem
 {
     public string ClockText => DateTime.Now.ToString("HH:mm");
-    public queue<Order> orders = new queue<Order>();
+    public Queue<Order> orders = new Queue<Order>();
 
     public string PlaceOrder(string customer, string items, bool isExpress) {
-         orders.Number == 2001 + List.Count &&
-         orders.Customer == customer &&
-         orders.Items == items &&
-         orders.IsExpress == isExpress && 
-         orders.Deadline == (isExpress ? 15 : 30) + DateTime.Now.Hour * 60 + DateTime.Now.Minute &&
-         orders.Status == "Waiting" &&
-         orders.DriverName == DriverNextInQueue;
+        orders.Enqueue(new Order { Number = 2001 + orders.Count,
+        Customer = customer,
+        Items = items,
+        IsExpress = isExpress,
+        Deadline = (isExpress ? 15 : 30)
+        + DateTime.Now.Hour * 60 + DateTime.Now.Minute,
+        Status = "Waiting",
+        DriverName = DriverQueue.peek().Name });
          AssignNextOrder();
        // throw new NotImplementedException("Tests/Isaac/DeliverySystemTests.cs");
     }
