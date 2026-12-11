@@ -1,4 +1,5 @@
 using Classlib;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
 
 namespace Tests.Massimo;
 
@@ -47,9 +48,9 @@ public class QuickSortTests
             Driver("E", 1),
         };
 
-        DriverSort.QuickSort(drivers);
+        var sorted = DriverSort.QuickSort(drivers);
 
-        Assert.That(drivers.Select(driver => driver.Name), Is.EqualTo(new[] { "E", "D", "C", "B", "A" }));
+        Assert.That(sorted.Select(s => s.Name), Is.EqualTo(new[] { "E", "D", "C", "B", "A" }));
     }
 
     [Test]
@@ -63,9 +64,9 @@ public class QuickSortTests
             Driver("Ann", 3),
         };
 
-        DriverSort.QuickSort(drivers);
+        var sorted = DriverSort.QuickSort(drivers);
 
-        Assert.That(drivers.Select(driver => driver.Name), Is.EqualTo(new[] { "Cy", "Ann", "Bob" }));
+        Assert.That(sorted.Select(s => s.Name), Is.EqualTo(new[] { "Cy", "Ann", "Bob" }));
     }
 
     [Test]
@@ -82,9 +83,9 @@ public class QuickSortTests
             Driver("Dee", 2),
         };
 
-        DriverSort.QuickSort(drivers);
+        var sorted = DriverSort.QuickSort(drivers);
 
-        Assert.That(drivers.Select(driver => driver.Name), Is.EqualTo(new[] { "Zoe", "Bo", "Dee", "Ana", "Mia", "Cal" }));
+        Assert.That(sorted.Select(s => s.Name), Is.EqualTo(new[] { "Zoe", "Bo", "Dee", "Ana", "Mia", "Cal" }));
     }
 
     [Test]
@@ -95,10 +96,10 @@ public class QuickSortTests
         var zoe = Driver("Zoe", 1);
         var drivers = new[] { mia, zoe };
 
-        DriverSort.QuickSort(drivers);
+        var sorted = DriverSort.QuickSort(drivers);
 
-        Assert.That(drivers[0], Is.SameAs(zoe));
-        Assert.That(drivers[1], Is.SameAs(mia));
+        Assert.That(sorted[0], Is.SameAs(zoe));
+        Assert.That(sorted[1], Is.SameAs(mia));
         Assert.That(mia.Rating, Is.EqualTo(4));
         Assert.That(zoe.Rating, Is.EqualTo(1));
     }
@@ -114,9 +115,9 @@ public class QuickSortTests
             Driver("Cal", 3),
         };
 
-        DriverSort.QuickSort(drivers);
+        var sorted = DriverSort.QuickSort(drivers);
 
-        Assert.That(drivers.Select(driver => driver.Name), Is.EqualTo(new[] { "Ana", "Bo", "Cal" }));
+        Assert.That(sorted.Select(s => s.Name), Is.EqualTo(new[] { "Ana", "Bo", "Cal" }));
     }
 
     private static Driver Driver(string name, double rating) => new()

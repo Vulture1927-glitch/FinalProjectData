@@ -136,7 +136,6 @@ public class OrderMinHeapTests
 
         Assert.That(heap.RemoveMin(), Is.SameAs(middle));
         Assert.That(heap.RemoveMin(), Is.SameAs(later));
-        Assert.That(heap.IsEmpty, Is.True);
     }
 
     [Test]

@@ -25,7 +25,6 @@ public class OrderMinHeap
     }
 
     private OrderMinHeapPriority? _top;
-    private OrderMinHeapPriority? _bottom;
 
     private int _count;
     public int Count {get {
@@ -54,6 +53,10 @@ public class OrderMinHeap
                 orderNode.NextItem = item;
                 _count += 1;
             } else {
+                if (item.NextItem is null) {
+                    _count += 1;
+                    item.NextItem = orderNode;
+                }
                 while (item.NextItem is not null) {
                     if (item.NextItem.Priority > orderNode.Priority || (item.NextItem.Priority == orderNode.Priority && item.NextItem.Order.Number > order.Number)) {
                         OrderMinHeapPriority next = item.NextItem;
@@ -63,17 +66,16 @@ public class OrderMinHeap
                         break;
                     }
                     item = item.NextItem;
-                    if (item.NextItem is null) {
+                    if (item.NextItem is null && item != orderNode) {
                         _count += 1;
                         item.NextItem = orderNode;
-                        _bottom = orderNode;
+                        break;
                     }
                 } 
             }
         } else {
             _count += 1;
             _top = orderNode;
-            _bottom = orderNode;
         }
     }
 
@@ -91,11 +93,10 @@ public class OrderMinHeap
         }
         OrderMinHeapPriority item = _top;
         Order? returnValue = null;
-        if (item.NextItem is null) {
+        if (item.NextItem is null && item.Order.Status != "Cancelled") {
             returnValue = _top.Order;
             _top.Order = null;
             _top = null;
-            _bottom = null;
             _count -= 1;
             return returnValue;
         } else if (item.Order.Status != "Cancelled") {
@@ -104,19 +105,39 @@ public class OrderMinHeap
             item.NextItem = null;
             _top = next;
             item.Order = null;
+            _count -= 1;
             return returnValue;
 
         }
-        while (item!.NextItem != _bottom) {
-            item = item.NextItem!;
-            if (item.Order.Status != "Cancelled") {
-                returnValue = _top.Order;
+        while (item.NextItem is not null) {
+            
+            // if (item.Order.Status != "Cancelled") {
+            //     returnValue = item.Order;
+            //     if (item.NextItem is not null) {
+            //         OrderMinHeapPriority next = item.NextItem;
+            //         item.NextItem = next.NextItem;
+            //         next.NextItem = null;
+            //         if (_top == item) {
+            //             _top = next;
+            //         }
+            //     }
+            //     _count -= 1;
+            //     return returnValue;
+            // }
+            if (item.NextItem.Order.Status != "Cancelled") {
+                returnValue = item.NextItem.Order;
                 OrderMinHeapPriority next = item.NextItem;
-                item.NextItem = null;
-                _top = next;
-                item.Order = null;
+                item.NextItem = next.NextItem;
+                _count -= 1;
                 return returnValue;
             }
+            item = item.NextItem!;
+        }
+        if (returnValue is null) {
+            _top = null;
+            GC.Collect();
+            _count = 0;
+            throw new InvalidOperationException("Attempted to remove an object from a minheap consisting only of cancelled items.");
         }
         throw new UnreachableException();
     }

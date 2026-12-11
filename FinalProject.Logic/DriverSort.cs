@@ -13,6 +13,8 @@ public static class DriverSort
     public static Driver[] QuickSort(Driver[] drivers) {
         if (drivers is null) {
             throw new ArgumentNullException("Cannot operate Quicksort with a null argument.");
+        } else if (drivers.Contains(null)) {
+            throw new ArgumentException("Cannot operate Quicksort with a null entry in the array.");
         } else if (drivers.Length == 0) {
             return new Driver[0]{};
         } else {
@@ -26,11 +28,21 @@ public static class DriverSort
                     for (int i = 0; i < Math.Min(drivers[pivot].Name.Length, driver.Name.Length); i++) {
                         if (drivers[pivot].Name[i] > driver.Name[i]) {
                             lessAlphabetically = true;
+                            break;
+                        } else if (drivers[pivot].Name[i] < driver.Name[i]) {
+                            lessAlphabetically = false;
+                            break;
                         }
                     }
-                    if (driver.Rating < drivers[pivot].Rating || ((driver.Rating == drivers[pivot].Rating) && lessAlphabetically)) {
+                    if (driver.Rating < drivers[pivot].Rating) {
                         semiSortedDrivers[position] = driver;
                         position += 1;
+                    } else if ((driver.Rating == drivers[pivot].Rating) && lessAlphabetically) {
+                        semiSortedDrivers[position] = driver;
+                        position += 1;
+                    } else if (driver.Rating == drivers[pivot].Rating) {
+                        semiSortedDrivers[^positionFromBack] = driver;
+                        positionFromBack += 1;
                     } else if (driver.Rating > drivers[pivot].Rating) {
                         semiSortedDrivers[^positionFromBack] = driver;
                         positionFromBack += 1;
