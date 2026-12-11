@@ -1,3 +1,5 @@
+using Microsoft.VisualBasic;
+
 namespace Classlib;
 
 //Massimo
@@ -7,17 +9,69 @@ namespace Classlib;
 
 public class CancelStack
 {
-    public int Count => throw new NotImplementedException("Tests/Massimo/CancelStackTests.cs");
+    private class OrderNode {
+        internal Order Order {get; set;}
+        internal OrderNode? Next {get; set;}
 
-    public bool IsEmpty => throw new NotImplementedException("Tests/Massimo/CancelStackTests.cs");
+        internal OrderNode(Order order, OrderNode next) {
+            Order = order;
+            Next = next;
+        }
+    }
 
-    public void Push(Order order) => throw new NotImplementedException("Tests/Massimo/CancelStackTests.cs");
+    private OrderNode? _top;
+    private int _count;
+    public int Count { get {
+            return _count;
+        }
+    }
 
-    public Order Peek() => throw new NotImplementedException("Tests/Massimo/CancelStackTests.cs");
+
+    public bool IsEmpty { get {
+            if (_count == 0) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+
+    public void Push(Order? order) {
+        if (order is not null) {
+            _count += 1;
+            _top = new OrderNode(order, _top);
+        } else {
+            throw new ArgumentNullException("Attempted to push a null order to CancelStack.");
+        }
+    }
+
+    public Order Peek() {
+        if (IsEmpty) {
+            throw new InvalidOperationException("Attempted to peek on an empty cancelstack.");
+        } else {
+            return _top.Order;
+        }
+    }
 
     public bool TryCancel(out Order? cancelled)
     {
-        cancelled = null;
-        throw new NotImplementedException("Tests/Massimo/CancelStackTests.cs");
+        if (IsEmpty || _top.Order.Status != "Waiting") {
+            cancelled = null;
+            return false;
+        } else {
+            OrderNode newTop = _top.Next;
+            _top.Next = null;
+            cancelled = _top.Order;
+            _top.Order = null;
+            cancelled.Status = "Cancelled";
+            _top = newTop;
+            GC.Collect();
+            _count -= 1;
+            return true;
+        }
+    }
+
+    public CancelStack() {
+        _count = 0;
     }
 }
