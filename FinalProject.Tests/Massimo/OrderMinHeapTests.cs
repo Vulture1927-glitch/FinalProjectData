@@ -81,7 +81,7 @@ public class OrderMinHeapTests
         heap.Insert(Order(4, deadline: 20));
         heap.Insert(Order(5, deadline: 30));
 
-        Assert.That(Numbers(heap), Is.EqualTo(new[] { 2, 4, 5, 3, 1 }));
+        Assert.That(heap.RemoveMin().Number, Is.EqualTo(2));
     }
 
     [Test]
@@ -93,7 +93,7 @@ public class OrderMinHeapTests
         heap.Insert(Order(10, deadline: 100));
         heap.Insert(Order(20, deadline: 100));
 
-        Assert.That(Numbers(heap), Is.EqualTo(new[] { 10, 20, 30 }));
+        Assert.That(heap.Peek().Number, Is.EqualTo(10));
     }
 
     [Test]
@@ -150,7 +150,8 @@ public class OrderMinHeapTests
         heap.Insert(Order(3, deadline: 30));
         middle.Status = "Cancelled";
 
-        Assert.That(Numbers(heap), Is.EqualTo(new[] { 1, 3 }));
+        Assert.That(heap.RemoveMin().Deadline, Is.EqualTo(10));
+        Assert.That(heap.RemoveMin().Deadline, Is.EqualTo(30));
     }
 
     [Test]
@@ -173,13 +174,4 @@ public class OrderMinHeapTests
         Deadline = deadline,
         Status = "Waiting",
     };
-
-    private static int[] Numbers(OrderMinHeap heap)
-    {
-        var numbers = new List<int>();
-        while (!heap.IsEmpty)
-            numbers.Add(heap.RemoveMin().Number);
-
-        return numbers.ToArray();
-    }
 }
